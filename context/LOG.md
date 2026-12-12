@@ -52,3 +52,6 @@ User asked for a logo. Generated a cyan-on-black mark in the Dunnly/On-Brand hou
 
 ## 2026-11-22 — On-Brand demo video
 User sent https://youtu.be/EB35o_WIwq8 for On-Brand. Added `links.youtube` on the existing paused case study. No other content change.
+
+## 2026-12-12 — Email open-tracking pixel
+Added `GET /api/o/<id>.gif` plus `/api/o/<id>` and `/api/o?id=` as an Edge function in the same style as `api/chat.ts`. GET logs one `email_open` JSON line (sanitized id, UTC + IST, ua, ip, referer, country, Gmail/Yahoo/Apple 17/8 proxy hint) and returns a 42-byte transparent GIF89a with no-store headers. HEAD returns those headers and does not log. Optional `OPEN_WEBHOOK_URL` POSTs the event (~800ms) and errors are swallowed; unset by default. Pages and `/api/chat` unchanged. `bun test` and `bun run build` passed locally.
