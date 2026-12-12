@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/o/:id.gif",
+      "destination": "/api/o?id=:id"
+    },
+    {
+      "source": "/api/o/:id",
+      "destination": "/api/o?id=:id"
+    }
+  ]
+}

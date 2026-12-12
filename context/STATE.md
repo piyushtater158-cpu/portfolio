@@ -2,7 +2,7 @@
 
 > Read this file at the START of every session. Update it at the END of any session that changed code, content, decisions, or deployment. Append one entry to `context/LOG.md` per session. Rules for maintaining this file are in CLAUDE.md → "Session protocol".
 
-Last updated: 2026-11-22 (On-Brand demo video)
+Last updated: 2026-12-12 (email open pixel)
 
 ## Where the project stands
 
@@ -19,6 +19,8 @@ Since then: node-card pipeline merged (#12); Ledger Lens + other real projects l
 **Weekend Enquiry Desk (2026-11-22):** Added as `live` with YouTube https://youtu.be/6vJJIkliQcA, public demo https://weekend-enquiry-desk.vercel.app, and the GitHub repo. Hiring proof-of-work (synthetic guests, public sunkssd.io copy only). Cover logo is the cyan speech-bubble + gate mark, wordmark `weekend`. Site now has 12 real projects. Shipped via PR #31.
 
 **SEO / GEO (2026-09-21):** Live via PR #29. Homepage + per-project meta titles/descriptions; optional `seo_title` / `seo_description`; sitemap with `tmp-*` filter + `lastmod`; `public/llms.txt`; Person + WebSite + SoftwareApplication JSON-LD. **Google Search Console:** property verified (HTML file `googled121980685bac5cf.html`); sitemap `https://piyushtater.com/sitemap-index.xml` submitted. Indexing is Google’s queue from here.
+
+**Email open pixel (2026-12-12):** `GET /api/o/<id>.gif`, `GET /api/o/<id>`, and `GET /api/o?id=<id>` return a 42-byte transparent GIF89a and log one `email_open` JSON line (Vercel runtime logs). `HEAD` returns the same headers and does not log. Optional `OPEN_WEBHOOK_URL` is unset — opens stay in logs until that env var is set on the Vercel project and the site is redeployed. Pages and `/api/chat` are unchanged.
 
 ## Blocked on the user (nothing else blocks launch-completeness)
 
@@ -46,6 +48,7 @@ Since then: node-card pipeline merged (#12); Ledger Lens + other real projects l
 | Poster | `public/constellation.svg` (generated) |
 | GEO brief for AI crawlers | `public/llms.txt` |
 | GSC verification token | `src/config.ts` → `googleSiteVerification` |
+| Email open pixel | `api/o.ts`, `api/o/[id].ts`, `src/lib/email-open.ts`, `vercel.json` rewrites |
 | Session history | `context/LOG.md` |
 
 ## Decision provenance (why things are the way they are)
@@ -57,6 +60,7 @@ Since then: node-card pipeline merged (#12); Ledger Lens + other real projects l
 - SEO/GEO (2026-09-21): user asked to register Search Console + optimize for SEO and GEO; `llms.txt` promoted from v2 backlog for that request only. Verified via HTML file (not meta tag); sitemap submitted by user.
 - October projects (2026-11-12): all four set `paused` by the user (proof-of-work, not maintained); no beta-access block since they are public sample-data demos. `public/llms.txt` project list is hand-maintained — add a line whenever a project is added. Google Flow (account tooncreatives158@gmail.com) rejects automated clicks; generate logos with Cursor's image tool, Dunnly logo as style reference.
 - Weekend Enquiry Desk (2026-11-22): `live` because the public demo is open and the user asked to put the video on the portfolio now. Same sample-data pattern as the October builds, but not marked ON ICE unless they say so. Cover logo generated in the Dunnly house style (cyan line icon, monospace wordmark, block cursor) after the user asked for one; the repo itself has no logo.
+- Email open pixel (2026-12-12): log-only unless `OPEN_WEBHOOK_URL` is set. No database. `HEAD` is silent so link scanners are not opens. Ids are sanitized to `[a-zA-Z0-9_-]` and capped at 64 characters. Edge runtime matches `api/chat.ts`.
 
 ## Next actions (in order)
 
