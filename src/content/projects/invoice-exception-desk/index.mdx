@@ -1,0 +1,39 @@
+---
+title: Invoice Exception Desk
+status: live
+date: 2026-12-30
+tags: [automation, finance]
+stack: [python, ai, openvino, docling, pydantic, docker, google-cloud-run]
+outcome: Checks invoices against purchase orders and flags exceptions for human review — Phi-4-mini INT4 on CPU scored 14/14 at a p50 of 4.98 s, backed by 362 tests.
+seo_title: Invoice Exception Desk — Invoice vs PO Checks
+seo_description: Checks invoices against purchase orders and flags exceptions for human review. Local Phi-4-mini on CPU via OpenVINO, Docling ingestion, Pydantic-validated fields.
+links:
+  youtube: "https://youtu.be/1f0s6MgwBlk"
+  live: "https://invoice-exception-desk-252384724771.us-central1.run.app/documents"
+  repo: "https://github.com/piyushtater158-cpu/invoice-exception-desk"
+---
+
+## What it does
+
+An invoice comes in. The desk reads it, extracts the fields, checks them against the matching purchase order, and flags anything that doesn't line up as an exception. A human reviews every flag. The model extracts; it doesn't get the last word.
+
+## How it works
+
+1. **Ingest** — Docling turns the invoice document into structured text.
+2. **Extract** — a local model pulls the invoice fields through a provider-agnostic LLM layer. The default is Phi-4-mini INT4, running on CPU via OpenVINO.
+3. **Validate** — Pydantic validates every extracted field before anything is compared.
+4. **Check** — the extracted invoice is checked against its purchase order, and mismatches are raised as exceptions.
+5. **Review** — flagged invoices wait in a queue for a human decision.
+
+## What I built
+
+- The ingestion, extraction, validation, and PO-check pipeline, with 362 tests
+- An eval harness: a golden set of 15 plus a 6-case hard slice, scored by a frozen judge
+- 11 versioned prompts and 25 logged sweep runs, so every model and prompt change has a record
+- A provider-agnostic LLM layer — Phi-4-mini INT4 on CPU via OpenVINO scored 14/14 with a p50 of 4.98 s
+- A snapshot seed that cut cold start from about 110 s to 1.1 s
+- A Docker container deployed to Google Cloud Run for the public demo
+
+## Stack
+
+Python · Phi-4-mini INT4 (OpenVINO, CPU) · Docling · Pydantic · Docker · Google Cloud Run
